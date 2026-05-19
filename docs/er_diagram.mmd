@@ -1,0 +1,26 @@
+erDiagram
+    STUDENT_RECORD {
+        int student_id
+        float weekly_self_study_hours
+        float attendance_percentage
+        float class_participation
+        float total_score
+        string grade
+    }
+
+    FEATURE_SET {
+        float marks_average
+        float attendance
+        float assignment_score
+        float participation
+        int at_risk
+    }
+
+    MODEL_ARTIFACT {
+        string model_name
+        json metrics
+        string artifact_path
+    }
+
+    STUDENT_RECORD ||--|| FEATURE_SET : produces
+    FEATURE_SET }o--|| MODEL_ARTIFACT : scored_by

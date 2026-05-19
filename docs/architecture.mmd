@@ -1,0 +1,11 @@
+flowchart LR
+    A[Student Performance CSV] --> B[Preprocessing and Feature Mapping]
+    B --> C[Model Training]
+    C --> D[Logistic Regression]
+    C --> E[Random Forest]
+    D --> F[Metric Comparison]
+    E --> F
+    F --> G[Best Model Artifact]
+    G --> H[Flask API]
+    H --> I[Student Prediction Page]
+    H --> J[Teacher Dashboard]

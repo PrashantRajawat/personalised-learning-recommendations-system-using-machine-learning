@@ -1,0 +1,14 @@
+flowchart TD
+    A[Load CSV] --> B[Validate Required Columns]
+    B --> C[Create Derived Features]
+    C --> D[Generate At Risk Label]
+    D --> E[Train Test Split]
+    E --> F[Train Logistic Regression]
+    E --> G[Train Random Forest]
+    F --> H[Compute Metrics]
+    G --> H
+    H --> I[Select Best Model by F1]
+    I --> J[Save Model and Confusion Matrix]
+    J --> K[Flask App Loads Artifacts]
+    K --> L[Student Prediction + Recommendations]
+    K --> M[Teacher Risk Distribution Chart]

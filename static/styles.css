@@ -1,0 +1,225 @@
+:root {
+    --bg: #f7f3ea;
+    --panel: rgba(255, 252, 245, 0.9);
+    --panel-border: rgba(111, 78, 55, 0.16);
+    --text: #2d241f;
+    --muted: #65584f;
+    --accent: #b85c38;
+    --accent-dark: #8e4328;
+    --success: #397367;
+    --danger: #c44536;
+    --shadow: 0 18px 50px rgba(92, 57, 35, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Source Sans 3", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(184, 92, 56, 0.18), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(57, 115, 103, 0.16), transparent 25%),
+        linear-gradient(180deg, #f9f5ee 0%, #f1e8db 100%);
+}
+
+.page-shell {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0 48px;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 20px 0 28px;
+}
+
+.compact-hero {
+    align-items: center;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--accent-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+h1 {
+    font-size: clamp(2.3rem, 5vw, 4.1rem);
+    line-height: 0.95;
+    max-width: 680px;
+}
+
+.hero-copy {
+    max-width: 620px;
+    margin-top: 14px;
+    font-size: 1.06rem;
+    color: var(--muted);
+}
+
+.secondary-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 190px;
+    padding: 14px 18px;
+    border-radius: 999px;
+    color: var(--accent-dark);
+    text-decoration: none;
+    border: 1px solid rgba(142, 67, 40, 0.2);
+    background: rgba(255, 250, 243, 0.7);
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.teacher-grid {
+    align-items: start;
+}
+
+.panel {
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--panel-border);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+form {
+    display: grid;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+label {
+    display: grid;
+    gap: 8px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(101, 88, 79, 0.25);
+    font: inherit;
+    background: rgba(255, 255, 255, 0.82);
+}
+
+button {
+    margin-top: 6px;
+    padding: 15px 20px;
+    border: 0;
+    border-radius: 16px;
+    font: inherit;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    cursor: pointer;
+}
+
+.prediction-card {
+    margin-top: 18px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(101, 88, 79, 0.16);
+}
+
+.prediction-card.risk {
+    border-color: rgba(196, 69, 54, 0.25);
+    background: rgba(196, 69, 54, 0.08);
+}
+
+.prediction-card.safe {
+    border-color: rgba(57, 115, 103, 0.24);
+    background: rgba(57, 115, 103, 0.08);
+}
+
+.prediction-status {
+    margin: 0;
+    font-size: 1.35rem;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.prediction-meta {
+    margin: 10px 0 0;
+    color: var(--muted);
+}
+
+.recommendations-block {
+    margin-top: 20px;
+}
+
+#recommendation-list {
+    padding-left: 20px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.chart-panel,
+.metrics-panel {
+    min-height: 420px;
+}
+
+.metric-highlight {
+    margin: 16px 0 20px;
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(184, 92, 56, 0.08);
+    color: var(--accent-dark);
+    font-weight: 700;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid rgba(101, 88, 79, 0.14);
+}
+
+th {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+    .hero,
+    .content-grid {
+        grid-template-columns: 1fr;
+        display: grid;
+    }
+
+    .hero {
+        gap: 20px;
+    }
+
+    .secondary-link {
+        width: fit-content;
+    }
+}

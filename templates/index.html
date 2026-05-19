@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Risk Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">ML Project</p>
+                <h1>Student At-Risk Prediction System</h1>
+                <p class="hero-copy">Predict student risk from four classroom signals and return action-focused recommendations for intervention.</p>
+            </div>
+            <a class="secondary-link" href="{{ url_for('teacher_dashboard') }}">Open teacher dashboard</a>
+        </header>
+
+        <main class="content-grid">
+            <section class="panel form-panel">
+                <h2>Enter Student Inputs</h2>
+                <form id="prediction-form">
+                    <label>
+                        Marks Average
+                        <input type="number" name="marks_average" min="0" max="100" step="0.1" value="58" required>
+                    </label>
+                    <label>
+                        Attendance (%)
+                        <input type="number" name="attendance" min="0" max="100" step="0.1" value="72" required>
+                    </label>
+                    <label>
+                        Assignment Score
+                        <input type="number" name="assignment_score" min="0" max="100" step="0.1" value="61" required>
+                    </label>
+                    <label>
+                        Participation (0-10)
+                        <input type="number" name="participation" min="0" max="10" step="0.1" value="3.5" required>
+                    </label>
+                    <button type="submit">Predict Risk</button>
+                </form>
+            </section>
+
+            <section class="panel result-panel">
+                <h2>Prediction Result</h2>
+                <div id="prediction-card" class="prediction-card neutral">
+                    <p class="prediction-status">Run a prediction to see the result.</p>
+                    <p class="prediction-meta">The app will show the selected best model and risk probability.</p>
+                </div>
+
+                <div class="recommendations-block">
+                    <h3>Top 3 Recommendations</h3>
+                    <ul id="recommendation-list">
+                        <li>Recommendations will appear here after prediction.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

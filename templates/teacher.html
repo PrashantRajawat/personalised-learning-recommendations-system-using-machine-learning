@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="page-shell teacher-shell">
+        <header class="hero compact-hero">
+            <div>
+                <p class="eyebrow">Teacher View</p>
+                <h1>Risk Distribution Dashboard</h1>
+                <p class="hero-copy">See how the class is split between at-risk and not-at-risk students, plus the winning model metrics.</p>
+            </div>
+            <a class="secondary-link" href="{{ url_for('home') }}">Back to predictor</a>
+        </header>
+
+        <main class="content-grid teacher-grid">
+            <section class="panel chart-panel">
+                <h2>Class Risk Distribution</h2>
+                <canvas id="risk-chart"></canvas>
+            </section>
+
+            <section class="panel metrics-panel">
+                <h2>Best Model Summary</h2>
+                <div id="best-model-box" class="metric-highlight">Loading model summary...</div>
+                <table id="metric-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

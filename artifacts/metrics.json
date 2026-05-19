@@ -1,0 +1,41 @@
+{
+  "training_rows_used": 120000,
+  "original_rows_available": 1000000,
+  "best_model": "Random Forest",
+  "model_metrics": {
+    "Logistic Regression": {
+      "accuracy": 0.8412,
+      "precision": 0.6472,
+      "recall": 0.8469,
+      "f1": 0.7337
+    },
+    "Random Forest": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      17800,
+      0
+    ],
+    [
+      0,
+      6200
+    ]
+  ],
+  "dashboard": {
+    "risk_distribution": {
+      "At Risk": 258321,
+      "Not At Risk": 741679
+    },
+    "class_averages": {
+      "marks_average": 84.28,
+      "attendance": 84.71,
+      "assignment_score": 81.32,
+      "participation": 5.99
+    }
+  }
+}
