@@ -1,0 +1,16 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Dataset — not needed at runtime (models are pre-trained in artifacts/)
+student_performance.csv
+
+# Logs
+*.log
+
+# OS
+.DS_Store
