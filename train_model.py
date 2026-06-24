@@ -12,6 +12,7 @@ from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score, pr
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+from sklearn.tree import DecisionTreeClassifier
 
 from ml_utils import MODEL_FEATURES, dashboard_summary, dataset_path, load_student_dataframe
 
@@ -50,6 +51,12 @@ def build_models() -> dict:
                 ),
             ]
         ),
+        "Decision Tree": DecisionTreeClassifier(
+            max_depth=8,
+            min_samples_leaf=50,
+            class_weight="balanced",
+            random_state=RANDOM_STATE,
+        ),
         "Random Forest": RandomForestClassifier(
             n_estimators=250,
             max_depth=12,
@@ -75,6 +82,19 @@ def evaluate_model(model, x_train, x_test, y_train, y_test) -> dict:
             "f1": round(float(f1_score(y_test, predictions, zero_division=0)), 4),
         },
     }
+
+
+def extract_feature_importances(results: dict) -> dict:
+    importances: dict[str, dict[str, float]] = {}
+    for model_name, result in results.items():
+        model = result["model"]
+        estimator = model.named_steps["model"] if hasattr(model, "named_steps") else model
+        if hasattr(estimator, "feature_importances_"):
+            importances[model_name] = {
+                feature: round(float(importance), 4)
+                for feature, importance in zip(MODEL_FEATURES, estimator.feature_importances_)
+            }
+    return importances
 
 
 def save_confusion_matrix(best_model, x_test, y_test, output_path: Path) -> list[list[int]]:
@@ -118,6 +138,7 @@ def main() -> None:
 
     results = {}
     for model_name, model in build_models().items():
+        print(f"Training {model_name}...")
         results[model_name] = evaluate_model(model, x_train, x_test, y_train, y_test)
 
     best_model_name, best_result = max(
@@ -158,13 +179,14 @@ def main() -> None:
         "best_model": best_model_name,
         "model_metrics": {name: result["metrics"] for name, result in results.items()},
         "confusion_matrix": confusion_matrix,
+        "feature_importances": extract_feature_importances(results),
         "dashboard": dashboard_summary(full_dataframe),
     }
 
     with (ARTIFACTS_DIR / "metrics.json").open("w", encoding="utf-8") as metrics_file:
         json.dump(metrics_payload, metrics_file, indent=2)
 
-    print(f"Best model: {best_model_name}")
+    print(f"\nBest model: {best_model_name}")
     print(json.dumps(metrics_payload["model_metrics"], indent=2))
     print(f"Artifacts saved in {ARTIFACTS_DIR}")
 

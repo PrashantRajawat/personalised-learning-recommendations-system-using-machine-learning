@@ -182,6 +182,42 @@ button {
     min-height: 420px;
 }
 
+/* Teacher & history dashboard grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.wide-panel {
+    grid-column: 1 / -1;
+}
+
+.chart-sub {
+    margin: 4px 0 16px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* Multiple nav links side by side */
+.nav-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+@media (max-width: 860px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wide-panel {
+        grid-column: 1;
+    }
+}
+
 .metric-highlight {
     margin: 16px 0 20px;
     padding: 16px;

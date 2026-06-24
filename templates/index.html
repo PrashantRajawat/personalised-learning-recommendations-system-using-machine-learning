@@ -17,7 +17,10 @@
                 <h1>Student At-Risk Prediction System</h1>
                 <p class="hero-copy">Predict student risk from four classroom signals and return action-focused recommendations for intervention.</p>
             </div>
-            <a class="secondary-link" href="{{ url_for('teacher_dashboard') }}">Open teacher dashboard</a>
+            <nav class="nav-links">
+                <a class="secondary-link" href="{{ url_for('teacher_dashboard') }}">Teacher dashboard</a>
+                <a class="secondary-link" href="{{ url_for('performance_history') }}">View trends</a>
+            </nav>
         </header>
 
         <main class="content-grid">
@@ -26,19 +29,19 @@
                 <form id="prediction-form">
                     <label>
                         Marks Average
-                        <input type="number" name="marks_average" min="0" max="100" step="0.1" value="58" required>
+                        <input type="number" name="marks_average" min="0" max="100" step="0.1" value="44" required>
                     </label>
                     <label>
                         Attendance (%)
-                        <input type="number" name="attendance" min="0" max="100" step="0.1" value="72" required>
+                        <input type="number" name="attendance" min="0" max="100" step="0.1" value="52" required>
                     </label>
                     <label>
                         Assignment Score
-                        <input type="number" name="assignment_score" min="0" max="100" step="0.1" value="61" required>
+                        <input type="number" name="assignment_score" min="0" max="100" step="0.1" value="38" required>
                     </label>
                     <label>
                         Participation (0-10)
-                        <input type="number" name="participation" min="0" max="10" step="0.1" value="3.5" required>
+                        <input type="number" name="participation" min="0" max="10" step="0.1" value="2.0" required>
                     </label>
                     <button type="submit">Predict Risk</button>
                 </form>

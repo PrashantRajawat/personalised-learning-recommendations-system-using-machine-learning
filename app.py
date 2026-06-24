@@ -37,6 +37,11 @@ def teacher_dashboard():
     return render_template("teacher.html")
 
 
+@app.get("/history")
+def performance_history():
+    return render_template("history.html")
+
+
 @app.get("/api/dashboard")
 def dashboard_data():
     metrics = load_artifact("metrics.json")
@@ -44,6 +49,30 @@ def dashboard_data():
         return jsonify({"error": "Run train_model.py first to generate dashboard data."}), 503
 
     return jsonify(metrics)
+
+
+@app.get("/api/analytics")
+def analytics_data():
+    metrics = load_artifact("metrics.json")
+    if metrics is None:
+        return jsonify({"error": "Run train_model.py first to generate analytics data."}), 503
+
+    dashboard = metrics.get("dashboard", {})
+    return jsonify({
+        "feature_importances": metrics.get("feature_importances", {}),
+        "score_distribution": dashboard.get("score_distribution", {}),
+        "grade_distribution": dashboard.get("grade_distribution", {}),
+        "scatter_sample": dashboard.get("scatter_sample", []),
+    })
+
+
+@app.get("/api/history")
+def history_data():
+    metrics = load_artifact("metrics.json")
+    if metrics is None:
+        return jsonify({"error": "Run train_model.py first to generate history data."}), 503
+
+    return jsonify(metrics.get("dashboard", {}).get("weekly_trends", {}))
 
 
 @app.post("/predict")

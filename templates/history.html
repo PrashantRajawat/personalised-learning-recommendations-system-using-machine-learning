@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Trends</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="page-shell teacher-shell">
+        <header class="hero compact-hero">
+            <div>
+                <p class="eyebrow">Semester Overview</p>
+                <h1>8-Week Performance Trends</h1>
+                <p class="hero-copy">Simulated week-by-week class averages across all metrics, anchored to real dataset statistics.</p>
+            </div>
+            <nav class="nav-links">
+                <a class="secondary-link" href="{{ url_for('teacher_dashboard') }}">Dashboard</a>
+                <a class="secondary-link" href="{{ url_for('home') }}">Predictor</a>
+            </nav>
+        </header>
+
+        <main class="dashboard-grid">
+
+            <!-- Row 1: Combined metrics trend + At-risk trend -->
+            <section class="panel wide-panel">
+                <h2>All Metrics — Weekly Trend</h2>
+                <p class="chart-sub">Class averages for marks, attendance, assignment score, and participation across 8 weeks.</p>
+                <canvas id="combined-trend-chart"></canvas>
+            </section>
+
+            <section class="panel">
+                <h2>At-Risk Student Count</h2>
+                <p class="chart-sub">Estimated number of at-risk students per week as interventions take effect.</p>
+                <canvas id="atrisk-trend-chart"></canvas>
+            </section>
+
+            <!-- Row 2: Individual metric trends -->
+            <section class="panel">
+                <h2>Marks Average Trend</h2>
+                <canvas id="marks-trend-chart"></canvas>
+            </section>
+
+            <section class="panel">
+                <h2>Attendance Trend</h2>
+                <canvas id="attendance-trend-chart"></canvas>
+            </section>
+
+            <section class="panel">
+                <h2>Assignment Score Trend</h2>
+                <canvas id="assignment-trend-chart"></canvas>
+            </section>
+
+            <section class="panel">
+                <h2>Participation Trend</h2>
+                <canvas id="participation-trend-chart"></canvas>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

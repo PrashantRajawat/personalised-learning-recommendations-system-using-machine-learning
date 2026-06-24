@@ -14,20 +14,25 @@
         <header class="hero compact-hero">
             <div>
                 <p class="eyebrow">Teacher View</p>
-                <h1>Risk Distribution Dashboard</h1>
-                <p class="hero-copy">See how the class is split between at-risk and not-at-risk students, plus the winning model metrics.</p>
+                <h1>Class Analytics Dashboard</h1>
+                <p class="hero-copy">Risk distribution, model performance, feature importance, and score analytics across the full dataset.</p>
             </div>
-            <a class="secondary-link" href="{{ url_for('home') }}">Back to predictor</a>
+            <nav class="nav-links">
+                <a class="secondary-link" href="{{ url_for('performance_history') }}">View trends</a>
+                <a class="secondary-link" href="{{ url_for('home') }}">Back to predictor</a>
+            </nav>
         </header>
 
-        <main class="content-grid teacher-grid">
+        <main class="dashboard-grid">
+
+            <!-- Row 1: Risk doughnut + Model metrics -->
             <section class="panel chart-panel">
                 <h2>Class Risk Distribution</h2>
                 <canvas id="risk-chart"></canvas>
             </section>
 
             <section class="panel metrics-panel">
-                <h2>Best Model Summary</h2>
+                <h2>Model Comparison</h2>
                 <div id="best-model-box" class="metric-highlight">Loading model summary...</div>
                 <table id="metric-table">
                     <thead>
@@ -42,6 +47,33 @@
                     <tbody></tbody>
                 </table>
             </section>
+
+            <!-- Row 2: Class averages bar + Feature importance -->
+            <section class="panel">
+                <h2>Class Average by Metric</h2>
+                <p class="chart-sub">Mean value across all students in the dataset.</p>
+                <canvas id="averages-chart"></canvas>
+            </section>
+
+            <section class="panel">
+                <h2>Feature Importance</h2>
+                <p class="chart-sub">How much each input signal influences the best model's prediction.</p>
+                <canvas id="importance-chart"></canvas>
+            </section>
+
+            <!-- Row 3: Scatter plot + Grade distribution -->
+            <section class="panel wide-panel">
+                <h2>Attendance vs Marks — At-Risk Scatter</h2>
+                <p class="chart-sub">Each dot is a student. Red = At Risk, Green = Not At Risk.</p>
+                <canvas id="scatter-chart"></canvas>
+            </section>
+
+            <section class="panel">
+                <h2>Grade Distribution</h2>
+                <p class="chart-sub">Count of students per letter grade across the full dataset.</p>
+                <canvas id="grade-chart"></canvas>
+            </section>
+
         </main>
     </div>
 
